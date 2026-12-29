@@ -39,8 +39,9 @@ A real gamepad works: left stick, right stick, A, B back, X x-ray, Y letters. Dr
 ## Status, Dec 29 2026
 | | |
 |---|---|
-| tested in Chrome on a test machine | every route, player buttons, auto-next, phone stick |
-| not yet seen working | real YouTube playback and stills, speed on a real Mac and phone, a real gamepad, how the storm sounds |
+| seen working on Sam's Mac, in Chrome, on the live site | island, Denon, player with real YouTube, stills on the walls, about 113 frames a second in Denon |
+| tested on a test machine only | every route, next / auto-next, phone stick and pad, a pretend gamepad |
+| not yet checked | a real phone, a real gamepad, how the storm sounds to a person |
 
 The letters are never random: each thing spells its own words, in reading order.
 

@@ -3,7 +3,7 @@
 An island in the dark. Tap the pyramid and you're inside it. One building, three wings, three worlds.
 
 Open `index.html`. No accounts, no server, no CDN. It opens from disk too, but videos only play online (YouTube's rule).
-v1 is untouched, one folder up. v2 lives at `samtreetv.github.io/treekid/v2/`.
+Main page: `samtreetv.github.io/treekid/`. v1 is kept at `samtreetv.github.io/treekid/v1/`.
 
 ## Places
 | | |
@@ -28,7 +28,7 @@ v1 is untouched, one folder up. v2 lives at `samtreetv.github.io/treekid/v2/`.
 A real gamepad works: left stick, right stick, A, B back, X x-ray, Y letters. Drag to look. Esc puts the player away.
 
 ## Change it
-`npm install`, edit `src/`, `npm run build`. That writes `index.html` + `data/`, and `treekid-v2.html`, the same thing in one file.
+`npm install`, edit `src/`, `npm run build`. That writes `index.html` + `data/`, the repo's main `index.html` one folder up, and `treekid-v2.html`, the same thing in one file.
 - `playlist.js` the videos: add or remove a line
 - `airbrush.js` the look: every colour is here
 - `storm.js` the lightning, rain and thunder (made in code, no recordings)

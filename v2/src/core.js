@@ -81,7 +81,8 @@ const mFin=new T.ShaderMaterial({vertexShader:VS,depthTest:false,uniforms:{tA:{v
     c=1.-clamp(c,0.,1.);c=mix(c,c*c*(3.-2.*c),.35);float l=dot(c,vec3(.3,.6,.1));c*=mix(vec3(.80,.86,1.),vec3(1.,.955,.965),smoothstep(.45,1.,l));          // its shadows go blue, its light goes to warm paper
     float sk=pow(wv,6.)*(.10+.5*cross);c=mix(c,vec3(.957,.275,.486),clamp(sk*(1.-.4*l)+gr*.03,0.,.7));                                      // slow rings on the skin
     float rim=exp(-rb*9.)+exp(-p.y*7.)*.8+exp(-(1.-y)*H*5.);c=mix(c,vec3(.957,.275,.486),clamp(rim*.75+gr*.12*rim,0.,.94));c=mix(c,vec3(1.,.86,.88),smoothstep(.055,.012,rb)+smoothstep(.05,.01,p.y));
-    fv=smoothstep(0.,1.,inv*1.6-.6*h(gp+40.));o=mix(o,c,fv);fa=vec3(.957,.275,.486)*rim*.10*inv;}}
+    fv=smoothstep(0.,1.,inv*1.6-.6*h(gp+40.));if(!ins&&glow>0.)fv*=1.-texture2D(g0,v).a; // the lit ones keep their own colour
+   o=mix(o,c,fv);fa=vec3(.957,.275,.486)*rim*.10*fv;}}
   o+=fa+(1.-.9*fv)*(glow>0.?1.-.85*gm():1.)*(texture2D(b1,v).rgb+texture2D(b2,v).rgb*1.2)*bloom*(.45+1.1*h(gp+3.))*(kind<.5?smoothstep(.3,.5,t)+step(t,0.):1.);
   if(glow>0.){vec3 a=texture2D(g1,v).rgb*.42+texture2D(g2,v).rgb*1.25;a*=glow*(.86+.28*h(gp+9.))*(1.-.86*gm())*(kind<.5?smoothstep(.3,.5,t):kind>1.5?1.-smoothstep(-.05,.1,t)*.7:1.);o=1.-(1.-min(o,vec3(1.)))*(1.-clamp(a,0.,.92));}
   vec2 w=v-.5;o*=1.-vig*dot(w,w)*1.6;o+=(h(P+fract(uT)*91.)-.5)*.018;gl_FragColor=vec4(o,1.);}`});
@@ -107,7 +108,9 @@ export function picture(w,st,to=null){if(st.moving!=null||st.front>-.24)spell(w)
 // ---- walking, shared by three worlds
 export const inp={keys:new Set(),sx:0,sy:0,up:false};hooks.closed=()=>inp.keys.clear();
 export class Walker{constructor(o){Object.assign(this,{pos:new T.Vector3(),yaw:0,pitch:0,vy:0,eye:1.65,speed:3,g:9.81,bob:0},o)}
- step(dt,solid){const k=inp.keys,on=(...a)=>a.some(q=>k.has(q));let s=(on('d')?1:0)-(on('a')?1:0)+inp.sx,f=(on('w','arrowup')?1:0)-(on('s','arrowdown')?1:0)+inp.sy;this.yaw-=((on('e','arrowright')?1:0)-(on('q','arrowleft')?1:0))*1.65*dt;const l=Math.hypot(s,f);if(l>1){s/=l;f/=l}const v=this.speed*(on('shift')?1.6:1)*dt,sy=Math.sin(this.yaw),cy=Math.cos(this.yaw);const x=this.pos.x+(f*sy-s*cy)*v,z=this.pos.z+(f*cy+s*sy)*v;const p0=this.pos.clone();this.pos.x=x;this.pos.z=z;this.moved=l>.02;solid(this.pos,p0);if(l>.05&&!this.vy)this.bob+=dt*this.speed*2.1}
+ // float to a point on the floor at twice the walking speed. Any key or the stick takes over
+ float(dt,solid){const g=this.goal,dx=g.x-this.pos.x,dz=g.z-this.pos.z,d=Math.hypot(dx,dz);if(d<.14){this.goal=null;return}if(d<g.best-.03){g.best=d;g.t=0}else if((g.t+=dt)>.6){this.goal=null;return}const v=Math.min(d,this.speed*2*Math.min(1,Math.max(.12,d/(this.brake||.8)))*dt),p0=this.pos.clone();this.pos.x+=dx/d*v;this.pos.z+=dz/d*v;this.moved=true;solid(this.pos,p0)}
+ step(dt,solid){const k=inp.keys,on=(...a)=>a.some(q=>k.has(q));if(this.goal){if(inp.sx||inp.sy||on('w','a','s','d','arrowup','arrowdown'))this.goal=null;else return this.float(dt,solid)}let s=(on('d')?1:0)-(on('a')?1:0)+inp.sx,f=(on('w','arrowup')?1:0)-(on('s','arrowdown')?1:0)+inp.sy;this.yaw-=((on('e','arrowright')?1:0)-(on('q','arrowleft')?1:0))*1.65*dt;const l=Math.hypot(s,f);if(l>1){s/=l;f/=l}const v=this.speed*(on('shift')?1.6:1)*dt,sy=Math.sin(this.yaw),cy=Math.cos(this.yaw);const x=this.pos.x+(f*sy-s*cy)*v,z=this.pos.z+(f*cy+s*sy)*v;const p0=this.pos.clone();this.pos.x=x;this.pos.z=z;this.moved=l>.02;solid(this.pos,p0);if(l>.05&&!this.vy)this.bob+=dt*this.speed*2.1}
  cam(c){c.position.copy(this.pos);c.position.y+=CALM?0:Math.sin(this.bob)*.012*this.eye;const cp=Math.cos(this.pitch);c.up.set(0,1,0);c.lookAt(c.position.x+Math.sin(this.yaw)*cp,c.position.y+Math.sin(this.pitch),c.position.z+Math.cos(this.yaw)*cp)}
  look(dx,dy){this.yaw-=dx*.0038;this.pitch=clamp(this.pitch-dy*.0038,-1.35,1.35)}}
 export const fovFor=f=>innerWidth<innerHeight?clamp(2*Math.atan(Math.tan(f*Math.PI/360)*Math.min(1.5,innerHeight/innerWidth*.78))*180/Math.PI,f,92):f;

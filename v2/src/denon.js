@@ -51,10 +51,10 @@ export async function build(go,ui){const G=await loadHall();await pause();const 
  const pl=makePlayer(S,ui),NAMES=['blue','teal','pink'],gh=[];for(let i=0;i<3;i++){const b=await makeBeing(LIGHTS[NAMES[i]]);b.up=0;b.want=0;b.t=0;S.add(b.g);gh.push(b)}
  const rise=(b,x,z,f,t)=>{b.x=x;b.z=z;b.face=f;b.want=1;b.t=t;b.v=(Math.random()<.5?-1:1)*.07};let aim=null;
  const visit=()=>{const b=gh.find(q=>q.up===0&&!q.want);if(!b||pl.on||gh.filter(q=>q.want).length>1)return;const d=Math.cos(W.yaw)>0?1:-1,s=Math.random()<.7?-1:1;let z=W.pos.z+d*rr(4.5,11);if(z<2||z>48)z=W.pos.z-d*rr(4.5,9);z=1.52+4.75*clamp(Math.round((z-1.52)/4.75),0,9);rise(b,s*2.45,z,s*Math.PI/2,rr(15,28))};
- const play=v=>{const d=Math.cos(W.yaw)>=0?1:-1,h=Math.tan(cam.fov*Math.PI/360),far=clamp(Math.max(2.3/h,2.12/(h*cam.aspect)),3.3,7.5);let z=pl.on&&(pl.z-W.pos.z)*d>1&&pl.dir===d&&Math.abs(pl.z-W.pos.z)<9?pl.z:clamp(W.pos.z+d*far,1.6,48.4);aim={x:0,z:z-d*far,yaw:d>0?0:Math.PI,t:0};aim.z=clamp(aim.z,.3,49.7);pl.show(v,z,d);
+ const play=v=>{W.goal=null;const d=Math.cos(W.yaw)>=0?1:-1,h=Math.tan(cam.fov*Math.PI/360),far=clamp(Math.max(2.3/h,2.12/(h*cam.aspect)),3.3,7.5);let z=pl.on&&(pl.z-W.pos.z)*d>1&&pl.dir===d&&Math.abs(pl.z-W.pos.z)<9?pl.z:clamp(W.pos.z+d*far,1.6,48.4);aim={x:0,z:z-d*far,yaw:d>0?0:Math.PI,t:0};aim.z=clamp(aim.z,.3,49.7);pl.show(v,z,d);
   gh.slice(0,2).forEach((b,i)=>{if(b.up===0||b.want===0){b.up=0;b.soon=[2+i*1.4,(i?1:-1)*2.72,z+d*.5,d>0?Math.PI+(i?.5:-.5):(i?-.5:.5)]}else b.want=0})};
  let jump=0,skT=0;const nearWin=()=>Math.hypot(W.pos.x-4,W.pos.z-3.47)<2.4;
- const w={name:'DENON',scene:S,cam,walker:W,expo:1,bloom:.42,bright:.5,vig:.12,flat:1,matter:null,matterExpo:1.2,
+ const w={name:'DENON',area:[-3.6,3.6,.2,49.8],scene:S,cam,walker:W,expo:1,bloom:.42,bright:.5,vig:.12,flat:1,matter:null,matterExpo:1.2,
   enter(at){W.pos.set(at?.x??1.15,1.65,at?.z??1.9);W.yaw=at?.yaw??-.156;W.pitch=at?.pitch??.075;W.vy=0;jump=0;hold(false);aim=null},leave(){ui.tools(null);pl.hide(1);Storm.leave();ply.value.y=0;for(const b of gh){b.up=0;b.want=0}},get glow(){return pl.up>0||gh.some(b=>b.up>0)?.8:0},player:pl,storm:Storm,films,visit,ghosts:gh,play,
   before(){M.render(S,cam,[fl])},look(x,y){aim=null;W.look(x,y)},
   update(dt){cam.fov=fovFor(62);LOOK.px.value=Math.max(1,SZ.h/900);

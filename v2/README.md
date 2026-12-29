@@ -1,0 +1,47 @@
+# TREEKID v2 / KIDZ PRAY
+
+An island in the dark. Tap the pyramid and you're inside it. One building, three wings, three worlds.
+
+Open `index.html`. No accounts, no server, no CDN. It opens from disk too, but videos only play online (YouTube's rule).
+v1 is untouched, one folder up. v2 lives at `samtreetv.github.io/treekid/v2/`.
+
+## Places
+| | |
+|---|---|
+| Island | drag to spin, scroll or pinch, tap a wing or the pyramid |
+| Pyramid | a force field. Whatever you see through its skin is inverted, from inside and from outside |
+| Richelieu | a vaulted gallery, 15 bays, one video per arch. You are a being of light |
+| Denon | v1's long hall. Its walls hold the same playlist; tap a picture and a player comes up out of the floor. A slow storm outside |
+| Sully | web 1, 2 and 3 as arches you glide under |
+
+## Controls
+| | |
+|---|---|
+| pink orb, top left | menu |
+| blue orb, top right | back to the island |
+| stick | glide (or W A S D) |
+| pink | go to the nearest arch · play the nearest picture · jump |
+| teal | x-ray (X) |
+| blue | letters (G) |
+| green | sound (N) |
+
+A real gamepad works: left stick, right stick, A, B back, X x-ray, Y letters. Drag to look. Esc puts the player away.
+
+## Change it
+`npm install`, edit `src/`, `npm run build`. That writes `index.html` + `data/`, and `treekid-v2.html`, the same thing in one file.
+- `playlist.js` the videos: add or remove a line
+- `airbrush.js` the look: every colour is here
+- `storm.js` the lightning, rain and thunder (made in code, no recordings)
+- `player.js` the player · `pictures.js` how the playlist is printed
+- `beings.js` the people · `sculpt_being.py` their shape
+- `ring.js` Richelieu, `denon.js`, `sully.js`, `island.js`
+
+## Status, Dec 29 2026
+| | |
+|---|---|
+| tested in Chrome on a test machine | every route, player buttons, auto-next, phone stick |
+| not yet seen working | real YouTube playback and stills, speed on a real Mac and phone, a real gamepad, how the storm sounds |
+
+The letters are never random: each thing spells its own words, in reading order.
+
+Uses three.js (MIT).

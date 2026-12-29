@@ -1,6 +1,6 @@
 // treekid v2. Island → pyramid → three worlds. Everything between them is glyphs.
 import {T,R,canvas,SZ,size,picture,freeze,uT,inp,PHONE,CALM,clamp,smooth,pause,cnv} from './core.js';
-import {openExhibit,closeExhibit,isReading,exhibitBy,KP} from './v1.js';import {WORDS} from './core.js';import {VIDEOS} from './playlist.js';
+import {openExhibit,closeExhibit,isReading,exhibitBy,KP} from './v1.js';import {WORDS,ERA} from './core.js';import {VIDEOS} from './playlist.js';
 WORDS.text=VIDEOS.map(v=>v.t+'.').join(' ').toUpperCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
 const clean=t=>(t+' ').toUpperCase().replace(/[’‘]/g,"'");
 WORDS.boxes=w=>{if(w.words)return w.words().map(([a,b,t])=>{const p=P(a),q=P(b);return p&&q?[Math.min(p[0],q[0]),Math.min(p[1],q[1]),Math.abs(p[0]-q[0]),Math.abs(p[1]-q[1]),clean(t)]:null}).filter(Boolean).sort((a,b)=>a[2]*a[3]-b[2]*b[3]);return w!==W.denon||!cur?[]:w.xray().filter(q=>q.open).map(q=>{const r=box(q),n=exhibitBy[q.open];return r&&n?[...r,clean(n.name+'. '+(n.lede||n.meta||n.take||''))]:null}).filter(Boolean).sort((a,b)=>a[2]*a[3]-b[2]*b[3])};
@@ -34,7 +34,7 @@ let xrA=0;function drawXray(dt){const want=xrOn;cur.xon=xrOn;xrA+=((want&&mv==nu
 let avg=16,cnt=0;function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,Math.max(0,(t-last)/1000)),raw=t-last;last=t;if(!cur||document.hidden)return;if(isReading())return;if(!CALM)uT.value+=dt;
  if(mv!=null){mv+=dt/(CALM?.35:2.1);if(mv>=1){mv=null;busy=false}}
  if(mv==null||mv>.35)cur.update(dt);const tgt=[-.25,(innerWidth<innerHeight?.86:.98)+(CALM?0:Math.sin(uT.value*.35)*.09),1.75][state];front+=(tgt-front)*(1-Math.exp(-dt*(CALM?20:1.9)));if(state===0&&front<-.2)front=-.25;
- gamepad(dt);lit();picture(cur,{moving:mv,front,dir});drawXray(dt);const md=cur.mode||'walk';if(document.body.dataset.m!==md)document.body.dataset.m=md;window.cam=cur.walker?{x:-cur.walker.pos.x,z:cur.walker.pos.z,yaw:-cur.walker.yaw}:{x:0,z:12,yaw:0};
+ gamepad(dt);lit();{const e=cur.eras?cur.era:ERA.carry;if(document.body.dataset.e!==String(e))document.body.dataset.e=e}picture(cur,{moving:mv,front,dir});drawXray(dt);const md=cur.mode||'walk';if(document.body.dataset.m!==md)document.body.dataset.m=md;window.cam=cur.walker?{x:-cur.walker.pos.x,z:cur.walker.pos.z,yaw:-cur.walker.yaw}:{x:0,z:12,yaw:0};
  if(mv==null&&raw<200){avg+=(raw-avg)*.06;if(++cnt>50){cnt=0;if(avg>26&&SZ.pr>.55){SZ.pr=Math.max(.55,SZ.pr*.85);size()}else if(avg<17.5&&SZ.pr<SZ.max){SZ.pr=Math.min(SZ.max,SZ.pr*1.08);size()}}}}
 const mark=()=>{};
 function matter(){if(mv!=null)return;state=(state+1)%3;if(state&&cur.makeMatter)cur.makeMatter();mark();}

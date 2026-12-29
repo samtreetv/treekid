@@ -6,9 +6,9 @@ let seedN=0;
 export async function makeBeing(colour){const G=await body(),g=new T.Group(),go={value:0},up={value:1},col={value:new T.Color()},id={value:(seedN++)*2.4};g.rotation.order='YXZ';
  const m=new T.Mesh(G,new T.ShaderMaterial({side:T.DoubleSide,uniforms:{...LOOK,go,up,uT,col,id},vertexShader:`attribute float limb;uniform float go,up,uT,id;varying float hy;varying vec3 w,n,q;vec3 rx(vec3 p,float y,float a){float c=cos(a),s=sin(a);p.y-=y;return vec3(p.x,p.y*c-p.z*s+y,p.y*s+p.z*c);}
   void main(){vec3 p=position;q=position;float low=clamp(1.-p.y/1.15,0.,1.),ar=step(.5,abs(limb))*step(abs(limb),1.5)*smoothstep(.19,.29,abs(p.x));
-   p=rx(p,1.50,(.03+.24*go+.03*sin(uT*.9+id))*ar);p.x*=1.-.24*low;                      // arms trail, legs draw together
+   p=rx(p,1.50,(.03+.24*go+.03*sin(uT*.9+id))*ar);p.x*=1.-.05*low;                      // the robe hangs, a little closed at the hem
    // the sway: shoulders and hips turn against each other, and one slow wave runs down the whole body
-   {float s=uT*1.15+id,top=smoothstep(.95,1.45,p.y),k=(.10+.16*go)*sin(s)*(top*1.-(1.-top)*.7*smoothstep(.2,.95,p.y)),c=cos(k),q=sin(k);p.xz=vec2(p.x*c+p.z*q,-p.x*q+p.z*c);
+   {float s=uT*1.15+id,top=smoothstep(.95,1.45,p.y),k=(.07+.10*go)*sin(s)*(top*1.-(1.-top)*.7*smoothstep(.2,.95,p.y)),c=cos(k),q=sin(k);p.xz=vec2(p.x*c+p.z*q,-p.x*q+p.z*c);
     float wv=sin(s-(1.6-p.y)*2.3);p.x+=wv*(.014+.030*low+.016*go)*smoothstep(1.95,1.2,p.y);p.y+=p.x*.045*sin(s)*top;p.z+=cos(s*.8-(1.6-p.y)*2.)*(.008+.026*low);}
    p.z-=go*(low*low*.62+low*.12);                                                       // the hem trails
    p.xz*=1.+.35*(1.-up)*low;p.y-=(1.-up)*2.05;hy=p.y+.12;                                 // up out of the floor

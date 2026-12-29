@@ -1,4 +1,19 @@
-# APOLLON / KIDZ PRAY
+# TREEKID / KIDZ PRAY
+
+**Open it:** https://samtreetv.github.io/treekid/
+
+| where | what | status |
+|---|---|---|
+| `index.html` | the main page. It is v2 | live |
+| `v2/` | v2's source, data and its own README | current |
+| `v1/` | the first version, APOLLON | kept, playable at `/treekid/v1/` |
+| `assets/` | the music both versions use | in use |
+
+---
+
+## v1 notes
+
+### APOLLON / KIDZ PRAY
 
 A standalone first-person gallery. No framework, build, account, or CDN. All visual assets and archive data are inside `index.html`.
 

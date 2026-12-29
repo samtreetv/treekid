@@ -12,7 +12,7 @@ Main page: `samtreetv.github.io/treekid/`. v1 is kept at `samtreetv.github.io/tr
 | Pyramid | a force field. Whatever you see through its skin is inverted, from inside and from outside |
 | Richelieu | a vaulted gallery, 15 bays, one video per arch. You are a being of light |
 | Denon | v1's long hall. Its walls hold the same playlist; tap a picture and a player comes up out of the floor. A slow storm outside |
-| Sully | web 1, 2 and 3 as arches you glide under |
+| Sully | web 1, 2 and 3 as arches you glide under. Easter egg: go under web 1 or web 3, then out through the glowing door, and that era follows you everywhere. To shake it off, go back to Sully and leave without it |
 
 ## Controls
 | | |
